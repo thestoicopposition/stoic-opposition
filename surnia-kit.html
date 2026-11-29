@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- VESPER · the evening watch -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURNIA Mobile Kit — One Pager</title>
+<style>
+:root{--navy:#0d151c;--navy2:#14222e;--panel:#182936;--gold:#e8b33d;--gold2:#f2cd6e;--ink:#eef3f6;--mut:#a9bcc7;--line:#2c4356}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.45}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 22px 20px}
+header{display:flex;gap:18px;align-items:center;border-bottom:3px solid var(--gold);padding-bottom:16px}
+.owl{flex:0 0 auto}
+h1{font-size:34px;letter-spacing:.5px;line-height:1.1}
+h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-size:15px;margin-top:5px;font-style:italic}
+.poc{margin-left:auto;flex:0 0 auto;border:1.5px solid var(--gold);color:var(--gold2);border-radius:8px;padding:8px 12px;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;text-align:center;max-width:170px}
+.lede{font-size:16.5px;margin:16px 0 4px}
+.lede b{color:var(--gold2)}
+h2{font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card h3 i{color:var(--gold);font-style:normal;font-family:Arial,sans-serif;font-size:12px;display:block;letter-spacing:1px}
+.card p{font-size:13.5px;color:var(--mut)}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.num{background:var(--navy2);border:1px solid var(--gold);border-radius:10px;padding:14px 8px}
+.num b{display:block;font-size:25px;color:var(--gold2)}
+.num span{font-size:12.5px;color:var(--mut);font-family:Arial,sans-serif}
+.cell{background:var(--panel);border-left:5px solid var(--gold);border-radius:6px;padding:13px 16px;font-size:15px}
+.cell b{color:var(--gold2)}
+.fine{font-size:11.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:18px;padding-top:10px}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-family:Arial,sans-serif;font-size:11px;color:var(--mut)}
+.seal{color:var(--gold);letter-spacing:2.5px;font-weight:bold}
+@media(max-width:760px){.grid,.numbers{grid-template-columns:1fr 1fr}.poc{display:none}h1{font-size:27px}}
+@media print{body{background:#fff;color:#111}.card,.num,.cell{background:#fff;border-color:#999}.card p,.num span,.sub,.fine,footer{color:#333}h1 span,.num b,.cell b,.card h3 i,h2{color:#8a6410}}
+</style></head><body><div class="wrap">
+<header>
+<svg class="owl" width="72" height="72" viewBox="0 0 100 100" role="img" aria-label="SURNIA owl mark"><circle cx="50" cy="50" r="47" fill="none" stroke="#e8b33d" stroke-width="3"/><ellipse cx="50" cy="54" rx="27" ry="30" fill="#14222e" stroke="#e8b33d" stroke-width="2.5"/><circle cx="39" cy="44" r="10" fill="none" stroke="#e8b33d" stroke-width="2.5"/><circle cx="61" cy="44" r="10" fill="none" stroke="#e8b33d" stroke-width="2.5"/><circle cx="39" cy="44" r="4" fill="#e8b33d"/><circle cx="61" cy="44" r="4" fill="#e8b33d"/><path d="M45 56 L50 62 L55 56 Z" fill="#e8b33d"/><path d="M28 30 L36 20 L42 29 M72 30 L64 20 L58 29" fill="none" stroke="#e8b33d" stroke-width="2.5" stroke-linecap="round"/><path d="M38 82 Q50 88 62 82" fill="none" stroke="#e8b33d" stroke-width="2.5" stroke-linecap="round"/></svg>
+<div><h1>SURNIA <span>Mobile Kit</span></h1>
+<p class="sub">A mobile plate reader a small department owns outright — built from a pay-as-you-go phone, not rented from a vendor.</p></div>
+<div class="poc">PROOF OF CONCEPT<br>Not deployment-ready</div>
+</header>
+
+<p class="lede">One patrol car gets a phone in a mount. The phone runs <b>SURNIA Mobile</b>: it reads plates with its own camera, matches them against the hot list on the device, and stores every read encrypted on the phone. The shop gets a dock. <b>The city owns the hardware, the software is open (AGPLv3), and the data stays the city's.</b></p>
+
+<h2>What's in the kit</h2>
+<div class="grid">
+<div class="card"><h3><i>1</i>Phones</h3><p>Pay-as-you-go Android phones, bought at retail and owned outright — one per patrol car, plus one spare per department. Never activated: no SIM, no plan.</p></div>
+<div class="card"><h3><i>2</i>The app</h3><p>SURNIA Mobile: on-device plate OCR with an open engine, hot list loaded as a file, local matching, a glanceable hit indicator, and every read stored encrypted on the phone.</p></div>
+<div class="card"><h3><i>3</i>Mounts &amp; power</h3><p>A windshield/dash mount plus car power (USB charger and cable) per car — generic commodity parts, the same kind sold in any auto aisle.</p></div>
+<div class="card"><h3><i>4</i>Shop dock</h3><p>A powered USB hub on the shop computer. Shift start: the current hot-list file goes to the phones. Shift end: reads come off by cable; the export is verified, then the phone copies are deleted.</p></div>
+<div class="card"><h3><i>5</i>Ingest</h3><p>A small open-source bridge program (not yet built) takes the verified export file and posts its reads into the SURNIA database, mobile-tagged with the unit ID, where they join the same audit chain as any fixed camera's reads.</p></div>
+<div class="card"><h3><i>6 + 7</i>Guide &amp; paperwork</h3><p>A plain-language setup &amp; operator guide — the app's Settings screen is the only configuration surface — plus the ACIC hot-list MOU and policy paperwork: the 14-day retention setting, the offload chain-of-custody log form, and the tier-rules one-pager.</p></div>
+</div>
+
+<h2>The settled numbers — Year 1</h2>
+<div class="numbers">
+<div class="num"><b>$29.88–$49.88</b><span>per phone, retail<br>(planning price $50)</span></div>
+<div class="num"><b>≈ $91–$123</b><span>per car, all-in<br>planning ≈ $117</span></div>
+<div class="num"><b>≈ $392–$541</b><span>four-car department<br>planning ≈ $520</span></div>
+<div class="num"><b>$12,000–$18,000</b><span>turnkey vendor system,<br>per car</span></div>
+</div>
+<p style="font-size:14px;margin-top:10px">One turnkey car costs roughly <b style="color:var(--gold2)">100–150×</b> one kit car. A full four-car kit runs about <b style="color:var(--gold2)">1% of a four-car turnkey fleet</b> — and the kit's run rate is $0/month: no plan, no subscription, no per-camera fee. Prices are real retail listings seen Nov 28, 2026, not a quote.</p>
+
+<h2>The cellular answer — plainly</h2>
+<div class="cell"><b>No cell plan is needed — in any variant.</b> The phones are never activated. Hot lists go in and reads come out <b>by dock/USB at the shop</b>: list in at shift start, reads out at shift end. Shop Wi-Fi is used for setup only, never as a path for reads. For fresher lists mid-shift, the car's onboard computer can relay the updated list file to the phone over Bluetooth — that relay is <b>designed, not built</b>; in the proof of concept the intake and signature check are real and the Bluetooth delivery is simulated. The <b>app</b> itself joins no network in any variant — it holds no INTERNET permission and has no radio path for reads. That claim governs the app, not the whole phone or car: the phone's own OS and vendor software sit outside the app's control without device management, and the relaying onboard computer is itself a connected system.</div>
+
+<p class="fine"><b>Honest caveats, on the face of it:</b> SURNIA Mobile is a proof-of-concept app (debug-signed, demo keypair) and has <b>not yet been run on a physical phone</b> — and the current build has now run on Appetize's emulator (Nov 29: zero crashes over ~150 OCR reads, stability proven), though the PLT 731 HIT did not fire there and it has never run on a physical device. The bundled OCR engine's performance is measured nowhere yet: the host figures in the build record were a different engine (a standalone Tesseract 4.1.1 LSTM CLI on the build host), not the bundled Tesseract 3.05 legacy engine. The open OCR engine's <b>moving-vehicle accuracy is unbenchmarked</b>, and a phone camera is not a purpose-built ALPR camera. Mobile reads are <b>retrospective until offload</b>: Tier 2/3 access waits for the dock, while Tier 1 hot-list alerts fire locally in the car. Offload is verify-then-delete: the export is verified before the on-device copy is removed; the deletion itself is a file rewrite, not an attested wipe. Signed lists stop forged lists on the Bluetooth path; replay of an older genuine signed list is a named open problem. Staged for the Sun Nov 29, 2026 soft launch — a communications event, not a deployment. Nothing here is for sale yet.</p>
+
+<footer><span>SURNIA · city-owned plate reading, open software</span><span class="seal">AUT VIAM INVENIAM AUT FACIAM</span><span>Sources: KIT.md · QA-COUNCIL-1.md</span></footer>
+</div></body></html>

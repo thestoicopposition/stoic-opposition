@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- VESPER · the evening watch -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed vs Mobile — Two Sensor Classes, One Rulebook | SURNIA</title>
+<style>
+:root{--navy:#0d151c;--navy2:#14222e;--panel:#182936;--gold:#e8b33d;--gold2:#f2cd6e;--ink:#eef3f6;--mut:#a9bcc7;--line:#2c4356;--teal:#7fc7bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 22px 22px}
+header{display:flex;gap:16px;align-items:center;border-bottom:3px solid var(--gold);padding-bottom:14px}
+h1{font-size:31px;line-height:1.15} h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-style:italic;font-size:15px;margin-top:4px}
+h2{font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.diagram{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.col h3{font-size:19px;margin-bottom:2px}.col h3 em{color:var(--gold2);font-style:normal}
+.col .tag{font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.5px;color:var(--teal);text-transform:uppercase}
+.col dt{font-family:Arial,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.col dd{font-size:14px;color:var(--ink)}
+.col dd span{color:var(--mut)}
+.rulebook{background:var(--panel);border:1.5px solid var(--gold);border-radius:10px;padding:14px 18px}
+.rulebook ul{margin-left:20px;font-size:14.5px}
+.rulebook li{margin:5px 0}
+.honest{border-left:5px solid var(--gold);background:var(--navy2);padding:12px 16px;font-size:14.5px;border-radius:6px}
+.fine{font-size:11.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+footer{margin-top:10px;font-family:Arial,sans-serif;font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:25px}}
+@media print{body{background:#fff;color:#111}.col,.rulebook,.diagram,.honest{background:#fff;border-color:#999}.col dd span,.sub,.fine,footer{color:#333}}
+</style></head><body><div class="wrap">
+<header>
+<svg width="60" height="60" viewBox="0 0 100 100" role="img" aria-label="SURNIA owl mark"><circle cx="50" cy="50" r="47" fill="none" stroke="#e8b33d" stroke-width="3"/><ellipse cx="50" cy="54" rx="27" ry="30" fill="#14222e" stroke="#e8b33d" stroke-width="2.5"/><circle cx="39" cy="44" r="10" fill="none" stroke="#e8b33d" stroke-width="2.5"/><circle cx="61" cy="44" r="10" fill="none" stroke="#e8b33d" stroke-width="2.5"/><circle cx="39" cy="44" r="4" fill="#e8b33d"/><circle cx="61" cy="44" r="4" fill="#e8b33d"/><path d="M45 56 L50 62 L55 56 Z" fill="#e8b33d"/><path d="M28 30 L36 20 L42 29 M72 30 L64 20 L58 29" fill="none" stroke="#e8b33d" stroke-width="2.5" stroke-linecap="round"/></svg>
+<div><h1>Fixed vs mobile: <span>two sensor classes, one rulebook</span></h1>
+<p class="sub">A pole camera and a patrol-car camera are not the same kind of sensor. SURNIA keeps them separate on purpose — and holds both to the same rules.</p></div>
+</header>
+
+<h2>How each one works</h2>
+<div class="diagram">
+<svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="Diagram: a fixed pole camera sends plate reads over the city network to the city server, where OCR runs; a patrol car runs OCR on board, alerts in the car, and its reads reach the same city database by dock offload in the kit design">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e8b33d"/></marker></defs>
+<!-- fixed lane -->
+<text x="20" y="24" fill="#7fc7bd" font-family="Arial" font-size="14" letter-spacing="2">FIXED — THE POLE</text>
+<rect x="20" y="40" width="150" height="80" rx="8" fill="#182936" stroke="#e8b33d" stroke-width="2"/>
+<path d="M95 112 V58 M82 58 H108" stroke="#e8b33d" stroke-width="3"/>
+<circle cx="95" cy="80" r="13" fill="none" stroke="#e8b33d" stroke-width="2.5"/><circle cx="95" cy="80" r="5" fill="#e8b33d"/>
+<text x="95" y="140" fill="#eef3f6" font-family="Arial" font-size="13" text-anchor="middle">pole camera</text>
+<text x="95" y="157" fill="#a9bcc7" font-family="Arial" font-size="11" text-anchor="middle">one approved point</text>
+<line x1="175" y1="80" x2="330" y2="80" stroke="#e8b33d" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="252" y="65" fill="#a9bcc7" font-family="Arial" font-size="11" text-anchor="middle">video stream, city network</text>
+<rect x="335" y="40" width="180" height="80" rx="8" fill="#182936" stroke="#7fc7bd" stroke-width="2"/>
+<text x="425" y="73" fill="#eef3f6" font-family="Arial" font-size="13" text-anchor="middle">city server</text>
+<text x="425" y="93" fill="#a9bcc7" font-family="Arial" font-size="11" text-anchor="middle">OCR runs here (Frigate)</text>
+<!-- shared store -->
+<rect x="660" y="60" width="320" height="110" rx="10" fill="#14222e" stroke="#e8b33d" stroke-width="2.5"/>
+<text x="820" y="95" fill="#f2cd6e" font-family="Georgia" font-size="17" text-anchor="middle">ONE CITY DATABASE (Janus)</text>
+<text x="820" y="120" fill="#a9bcc7" font-family="Arial" font-size="12" text-anchor="middle">same store · same tiers · same 14-day clock</text>
+<text x="820" y="140" fill="#a9bcc7" font-family="Arial" font-size="12" text-anchor="middle">same tamper-evident audit chain</text>
+<line x1="520" y1="80" x2="652" y2="100" stroke="#e8b33d" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="586" y="68" fill="#a9bcc7" font-family="Arial" font-size="11" text-anchor="middle">reads only (~102 KB each)</text>
+<!-- mobile lane -->
+<text x="20" y="205" fill="#7fc7bd" font-family="Arial" font-size="14" letter-spacing="2">MOBILE — THE CAR</text>
+<path d="M55 240 L75 218 H175 L195 240" fill="none" stroke="#e8b33d" stroke-width="2.5"/>
+<rect x="20" y="240" width="220" height="56" rx="10" fill="#182936" stroke="#e8b33d" stroke-width="2"/>
+<circle cx="70" cy="300" r="10" fill="none" stroke="#e8b33d" stroke-width="2.5"/><circle cx="190" cy="300" r="10" fill="none" stroke="#e8b33d" stroke-width="2.5"/>
+<text x="130" y="263" fill="#eef3f6" font-family="Arial" font-size="13" text-anchor="middle">patrol car · phone on board</text>
+<text x="130" y="281" fill="#a9bcc7" font-family="Arial" font-size="11" text-anchor="middle">OCR + hot-list match in the car</text>
+<line x1="248" y1="262" x2="652" y2="178" stroke="#e8b33d" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="470" y="292" fill="#a9bcc7" font-family="Arial" font-size="11" text-anchor="middle">kit design: reads out by cable at the shop dock — the app sends no reads by radio</text>
+</svg>
+</div>
+
+<div class="cols" style="margin-top:12px">
+<div class="col"><p class="tag">Sensor class 1</p><h3>Fixed — <em>the pole camera</em></h3>
+<dl>
+<dt>How it captures</dt><dd>Bolted to a pole or building at one specific, publicly approved point. It photographs plates on vehicles that pass that point — and nothing else. <span>If you never drive past it, it never sees you.</span></dd>
+<dt>Where OCR runs</dt><dd>Back at the building. The camera streams video over a private city network to the city server, where the reading software does the work. <span>The camera itself is mostly a camera.</span></dd>
+<dt>What data moves, where, when</dt><dd>Only plate reads travel — plate text, time, camera, confidence, and a small cropped plate photo (~102 KB per read). <span>Continuous video does not travel and is not kept.</span> Connections, in order of preference: city fiber, a point-to-point radio link, or cellular wrapped in an encrypted (WireGuard) tunnel. The camera network has no route to the internet.</dd>
+<dt>The honest risk shape</dt><dd>Bounded by geography: the map of where it can see is a map of specific poles, approved in public. Adding a camera is a public vote, not a settings change.</dd>
+</dl></div>
+
+<div class="col"><p class="tag">Sensor class 2</p><h3>Mobile — <em>the in-car reader</em></h3>
+<dl>
+<dt>How it captures</dt><dd>A camera riding in the patrol car reads plates on parked and passing vehicles wherever the car patrols — every street it drives, every lot it passes. <span>One car on one shift can read thousands of plates across a wide area.</span></dd>
+<dt>Where OCR runs</dt><dd>In the car, on board — because an officer needs a hot-list alert in the moment, not after a round trip over a connection that may be in a dead zone. In the Mobile Kit, the reader is the phone itself: camera, OCR, and matching all on the device.</dd>
+<dt>What data moves, where, when</dt><dd>Two designs, kept distinct. <span><b>Variant A (the current built design):</b> reads cross an encrypted cellular tunnel to the city server — live with signal, stored-and-forwarded without it; the hot list flows the other way. <b>The Mobile Kit (Variant B):</b> reads stay on the phone and leave only by cable at the shop dock, where the verified export joins the same database; the hot list goes in at the dock, with a designed-not-built Bluetooth relay from the car's onboard computer for in-shift freshness. In the kit, the <b>app</b> joins no network and sends no reads by radio — a claim about the app: the phone's OS software and the car's onboard computer sit outside it.</span></dd>
+<dt>The honest risk shape</dt><dd>Wider, and said plainly: a mobile reader sweeps plates wherever the car patrols, including streets no one ever voted a camera onto. The design's answer is governance, not geography — and every mobile read is tagged with its sensor class and unit number.</dd>
+</dl></div>
+</div>
+
+<h2>One rulebook for both</h2>
+<div class="rulebook"><ul>
+<li><b>Same store.</b> Every read — pole or car — ends up in the one city-owned database. There is no separate mobile database and no vendor cloud.</li>
+<li><b>Same tiers.</b> Tier 1: hot-list alerts, no prior authorization, a human verifies before action. Tier 2: contemporaneous queries, logged and case-tied. Tier 3: historical searches need a prior warrant or court order, a valid case number, and a second person's approval. (Mobile reads join Tier 2/3 only after offload — until then they are retrospective.)</li>
+<li><b>Same 14-day retention.</b> Non-hit reads are deleted 14 days from capture — the Cabot proposal, kept distinct from the current vendor cloud's 30 days and the state's 150-day ceiling. The clock runs from capture time, in both classes.</li>
+<li><b>Same audit chain.</b> Every read ingested, hit, search, approval, denial, and export is written to a hash-chained, tamper-evident log, with a copy held outside the Police Department. Entries carry a coded reference, never plate text itself.</li>
+<li><b>Same money language.</b> The current vendor's cost is stated as invoiced, not paid: Cabot was invoiced $27,500 in 2026 for 9 fixed units.</li>
+</ul></div>
+
+<h2>The difference that matters</h2>
+<p class="honest">A fixed reader can only say <i>“this plate passed this intersection at this time.”</i> Over 14 days, mobile reads can assemble a much richer picture of where a particular car spends its time. That collection footprint is genuinely larger and less predictable — anyone weighing mobile readers should weigh that sentence, not a reassurance. What the design offers in return is restraint built into the mechanism: the same retention limit, the same search tiers, the same audit log, whichever class collected the read.</p>
+
+<p class="fine">Scope notes: Variant A is the settled design in the system's specifications and demos. Variant B — the Mobile Kit's dock-offload design — is scoped and its proof-of-concept app is built (not yet run on a physical phone); the kit's ingest bridge and Bluetooth relay are designed, not built. The mobile app is a proof of concept, not deployment-ready. Staged for the Sun Nov 29, 2026 soft launch. Sources: FIXED-VS-MOBILE.md · KIT.md · QA-COUNCIL-1.md.</p>
+<footer><span>SURNIA · two sensor classes, one rulebook</span><span>Staged — not published</span></footer>
+</div></body></html>

@@ -1,24 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- VESPER · the evening watch -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="The Stoic Opposition seal: an ASCII owl in a double ring, AUT VIAM INVENIAM AUT FACIAM">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="The Stoic Opposition seal: an ASCII owl in a double ring, AUT VIAM INVENIAM AUT FACIAM">
   <title>The Stoic Opposition seal — ASCII owl, AUT VIAM INVENIAM AUT FACIAM</title>
-  <defs>
-    <path id="arcTop" d="M 100,500 A 400,400 0 0 1 900,500" fill="none"/>
-    <path id="arcBottom" d="M 100,500 A 400,400 0 0 0 900,500" fill="none"/>
-  </defs>
-  <g fill="none" stroke="#122A42">
-    <circle cx="500" cy="500" r="488" stroke-width="12"/>
-    <circle cx="500" cy="500" r="462" stroke-width="3"/>
-    <circle cx="500" cy="500" r="342" stroke-width="5"/>
+  <g fill="none" stroke="#1B2A4A">
+    <circle cx="540" cy="540" r="492" stroke-width="10"/>
+    <circle cx="540" cy="540" r="398" stroke-width="6"/>
   </g>
-  <g fill="#122A42" font-family="'IBM Plex Mono','Courier New',monospace" font-size="66" font-weight="600" letter-spacing="5">
-    <text><textPath xlink:href="#arcTop" href="#arcTop" startOffset="50%" text-anchor="middle">AUT VIAM INVENIAM</textPath></text>
-    <text><textPath xlink:href="#arcBottom" href="#arcBottom" startOffset="50%" text-anchor="middle">AUT FACIAM</textPath></text>
+  <g fill="#1B2A4A" font-family="'IBM Plex Mono','DejaVu Sans Mono','Courier New',monospace" font-size="112" font-weight="700">
+    <text x="123.3" y="383.8" text-anchor="middle" dominant-baseline="central" transform="rotate(-69.5 123.3 383.8)">A</text>
+    <text x="151.7" y="322.7" text-anchor="middle" dominant-baseline="central" transform="rotate(-60.8 151.7 322.7)">U</text>
+    <text x="188.9" y="266.6" text-anchor="middle" dominant-baseline="central" transform="rotate(-52.1 188.9 266.6)">T</text>
+    <text x="286.5" y="174.3" text-anchor="middle" dominant-baseline="central" transform="rotate(-34.7 286.5 174.3)">V</text>
+    <text x="344.6" y="140.2" text-anchor="middle" dominant-baseline="central" transform="rotate(-26.0 344.6 140.2)">I</text>
+    <text x="407.2" y="115.3" text-anchor="middle" dominant-baseline="central" transform="rotate(-17.4 407.2 115.3)">A</text>
+    <text x="472.8" y="100.1" text-anchor="middle" dominant-baseline="central" transform="rotate(-8.7 472.8 100.1)">M</text>
+    <text x="607.2" y="100.1" text-anchor="middle" dominant-baseline="central" transform="rotate(8.7 607.2 100.1)">I</text>
+    <text x="672.8" y="115.3" text-anchor="middle" dominant-baseline="central" transform="rotate(17.4 672.8 115.3)">N</text>
+    <text x="735.4" y="140.2" text-anchor="middle" dominant-baseline="central" transform="rotate(26.0 735.4 140.2)">V</text>
+    <text x="793.5" y="174.3" text-anchor="middle" dominant-baseline="central" transform="rotate(34.7 793.5 174.3)">E</text>
+    <text x="845.8" y="216.7" text-anchor="middle" dominant-baseline="central" transform="rotate(43.4 845.8 216.7)">N</text>
+    <text x="891.1" y="266.6" text-anchor="middle" dominant-baseline="central" transform="rotate(52.1 891.1 266.6)">I</text>
+    <text x="928.3" y="322.7" text-anchor="middle" dominant-baseline="central" transform="rotate(60.8 928.3 322.7)">A</text>
+    <text x="956.7" y="383.8" text-anchor="middle" dominant-baseline="central" transform="rotate(69.5 956.7 383.8)">M</text>
+    <text x="259.5" y="885.5" text-anchor="middle" dominant-baseline="central" transform="rotate(-39.1 259.5 885.5)">A</text>
+    <text x="314.9" y="923.9" text-anchor="middle" dominant-baseline="central" transform="rotate(-30.4 314.9 923.9)">U</text>
+    <text x="375.4" y="953.5" text-anchor="middle" dominant-baseline="central" transform="rotate(-21.7 375.4 953.5)">T</text>
+    <text x="506.3" y="983.7" text-anchor="middle" dominant-baseline="central" transform="rotate(-4.3 506.3 983.7)">F</text>
+    <text x="573.7" y="983.7" text-anchor="middle" dominant-baseline="central" transform="rotate(4.3 573.7 983.7)">A</text>
+    <text x="640.3" y="973.6" text-anchor="middle" dominant-baseline="central" transform="rotate(13.0 640.3 973.6)">C</text>
+    <text x="704.6" y="953.5" text-anchor="middle" dominant-baseline="central" transform="rotate(21.7 704.6 953.5)">I</text>
+    <text x="765.1" y="923.9" text-anchor="middle" dominant-baseline="central" transform="rotate(30.4 765.1 923.9)">A</text>
+    <text x="820.5" y="885.5" text-anchor="middle" dominant-baseline="central" transform="rotate(39.1 820.5 885.5)">M</text>
   </g>
-  <path d="M 100,483 L 117,500 L 100,517 L 83,500 Z" fill="#122A42"/>
-  <path d="M 900,483 L 917,500 L 900,517 L 883,500 Z" fill="#122A42"/>
-  <g fill="#122A42" font-family="'IBM Plex Mono','Courier New',monospace" font-size="128" xml:space="preserve"><text x="270" y="360">  ___</text>
-    <text x="270" y="484"> (o o)</text>
-    <text x="270" y="608"> (   )</text>
-    <text x="270" y="732">  ^^^</text></g>
+  <path d="M 95,527 L 108,540 L 95,553 L 82,540 Z" fill="#1B2A4A"/>
+  <path d="M 985,527 L 998,540 L 985,553 L 972,540 Z" fill="#1B2A4A"/>
+  <g fill="#1B2A4A" font-family="'IBM Plex Mono','DejaVu Sans Mono','Courier New',monospace" font-size="150" font-weight="700" xml:space="preserve"><text x="540" y="330" text-anchor="middle"> ___</text>
+    <text x="540" y="505" text-anchor="middle">(o o)</text>
+    <text x="540" y="679" text-anchor="middle">(   )</text>
+    <text x="540" y="854" text-anchor="middle"> ^^^</text></g>
 </svg>

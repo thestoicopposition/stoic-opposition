@@ -63,7 +63,14 @@ a:hover { color: var(--ink); }
   letter-spacing: 0.14em;
   text-align: center;
   padding: 0.45rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
+.strip-seal { height: 2.4rem; width: 2.4rem; flex: none; }
+.footer-seal { text-align: center; margin: 0 0 1.2rem; }
+.footer-seal img { width: 7rem; height: 7rem; }
 
 .masthead {
   display: flex;

@@ -1,3 +1,20 @@
+<p align="center">
+  <img src="assets/ascii-seal.svg" alt="The Stoic Opposition seal — an ASCII owl in a double ring, AUT VIAM INVENIAM AUT FACIAM" width="220">
+</p>
+
+```text
+            ___
+           (o o)
+           (   )
+            ^^^
+
+AUT VIAM INVENIAM AUT FACIAM
+```
+
+The seal of The Stoic Opposition: Vesper's ASCII owl in a double ring —
+plain text, the way it was made. Copy it, paste it, make it anywhere.
+AUT VIAM INVENIAM AUT FACIAM — "I will either find a way or make one."
+
 # The Stoic Opposition — Live Site ("The Empty Committee Room")
 
 The live site for thestoicopposition.com, launched Nov 22, 2026:

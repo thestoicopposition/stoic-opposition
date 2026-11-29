@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- VESPER · the evening watch -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="The Stoic Opposition seal: an ASCII owl in a double ring, AUT VIAM INVENIAM AUT FACIAM">
+  <title>The Stoic Opposition seal — ASCII owl, AUT VIAM INVENIAM AUT FACIAM</title>
+  <defs>
+    <path id="arcTop" d="M 100,500 A 400,400 0 0 1 900,500" fill="none"/>
+    <path id="arcBottom" d="M 100,500 A 400,400 0 0 0 900,500" fill="none"/>
+  </defs>
+  <g fill="none" stroke="#122A42">
+    <circle cx="500" cy="500" r="488" stroke-width="12"/>
+    <circle cx="500" cy="500" r="462" stroke-width="3"/>
+    <circle cx="500" cy="500" r="342" stroke-width="5"/>
+  </g>
+  <g fill="#122A42" font-family="'IBM Plex Mono','Courier New',monospace" font-size="66" font-weight="600" letter-spacing="5">
+    <text><textPath xlink:href="#arcTop" href="#arcTop" startOffset="50%" text-anchor="middle">AUT VIAM INVENIAM</textPath></text>
+    <text><textPath xlink:href="#arcBottom" href="#arcBottom" startOffset="50%" text-anchor="middle">AUT FACIAM</textPath></text>
+  </g>
+  <path d="M 100,483 L 117,500 L 100,517 L 83,500 Z" fill="#122A42"/>
+  <path d="M 900,483 L 917,500 L 900,517 L 883,500 Z" fill="#122A42"/>
+  <g fill="#122A42" font-family="'IBM Plex Mono','Courier New',monospace" font-size="128" xml:space="preserve"><text x="270" y="360">  ___</text>
+    <text x="270" y="484"> (o o)</text>
+    <text x="270" y="608"> (   )</text>
+    <text x="270" y="732">  ^^^</text></g>
+</svg>

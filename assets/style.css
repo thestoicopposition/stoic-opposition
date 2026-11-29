@@ -1,4 +1,7 @@
-/* The Stoic Opposition — live stylesheet
+/* The Stoic Opposition — REDESIGN PREVIEW stylesheet (test lane, Nov 29, 2026)
+   VESPER · the evening watch
+   Same print-shop bones, cut on the diagonal: slanted tabs and banners,
+   chamfered corner language, one red accent, body text untouched.
    Library-basement print shop meets public record. Texture is CSS only. */
 
 :root {
@@ -11,6 +14,9 @@
   --amber: #A86E0C;
   --rule: #C9C1AB;
   --card: #FBF9F2;
+  --shadow: rgba(22, 21, 15, 0.16);
+  --cut: 2px 16px 2px 16px;   /* the diagonal corner language */
+  --cut-sm: 2px 10px 2px 10px;
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +34,7 @@ body {
   line-height: 1.6;
 }
 
-::selection { background: var(--ink); color: var(--paper); }
+::selection { background: var(--red); color: var(--paper); }
 
 a { color: var(--red); text-underline-offset: 0.14em; }
 a:hover { color: var(--ink); }
@@ -67,17 +73,21 @@ a:hover { color: var(--ink); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  border-bottom: 4px solid var(--red);
 }
 .strip-seal { height: 2.4rem; width: 2.4rem; flex: none; }
 .footer-seal { text-align: center; margin: 0 0 1.2rem; }
-.footer-seal img { width: 7rem; height: 7rem; }
+.footer-seal img {
+  width: 7rem; height: 7rem;
+  filter: drop-shadow(6px 6px 0 rgba(22, 21, 15, 0.15));
+}
 
 .masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.4rem 1.2rem;
-  padding: 1.1rem 1.25rem 0.4rem;
+  padding: 1.2rem 1.25rem 0.4rem;
   max-width: 68rem;
   margin: 0 auto;
 }
@@ -86,8 +96,8 @@ a:hover { color: var(--ink); }
   margin: 0;
   font-family: "Oswald", sans-serif;
   font-weight: 700;
-  font-size: 1.9rem;
-  letter-spacing: 0.02em;
+  font-size: 2.2rem;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .wordmark a { color: var(--ink); text-decoration: none; }
@@ -102,6 +112,7 @@ a:hover { color: var(--ink); }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.2rem 1.1rem;
   max-width: 68rem;
   margin: 0 auto;
@@ -111,14 +122,22 @@ a:hover { color: var(--ink); }
 }
 .site-nav a { color: var(--ink); text-decoration: none; padding: 0.15rem 0.1rem; }
 .site-nav a:hover { color: var(--red); text-decoration: underline; }
-.site-nav a.on { color: var(--red); border-bottom: 2px solid var(--red); font-weight: 600; }
+.site-nav a.on {
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.28rem 0.8rem;
+  clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+}
+.site-nav a.on:hover { color: var(--paper); background: var(--red); }
 
 /* ---------- layout & type ---------- */
 
 main {
   max-width: 68rem;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
 h1, h2, h3 {
@@ -127,7 +146,16 @@ h1, h2, h3 {
   letter-spacing: 0.015em;
 }
 h1 { text-transform: uppercase; }
-h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin: 0.4rem 0 0.8rem; }
+h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); margin: 0.4rem 0 0.8rem; line-height: 1.04; }
+h1::after {
+  content: "";
+  display: block;
+  width: 5.5rem;
+  height: 0.45rem;
+  background: var(--red);
+  transform: skewX(-24deg);
+  margin-top: 0.7rem;
+}
 h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin: 2.4rem 0 0.7rem; }
 h3 { font-size: 1.2rem; margin: 1.4rem 0 0.4rem; }
 
@@ -135,28 +163,34 @@ h3 { font-size: 1.2rem; margin: 1.4rem 0 0.4rem; }
 .small { font-size: 0.95rem; }
 .mono { font-family: "IBM Plex Mono", monospace; }
 
+/* the kicker is now a slanted ink tab */
 .kicker {
+  display: inline-block;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.85rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--red);
+  background: var(--ink);
+  color: var(--paper);
   margin: 0;
+  padding: 0.42rem 1.4rem 0.42rem 0.8rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.85rem) 100%, 0 100%);
 }
 
-section { margin-bottom: 2.2rem; }
+section { margin-bottom: 3rem; }
 
-/* agenda-rule lines */
+/* section headings are ink banners with a cut trailing edge */
 .rule-heading {
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 0.35rem;
-  background-image: repeating-linear-gradient(
-    to right, var(--ink) 0 10px, transparent 10px 16px
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 1px;
-  background-position: bottom;
+  background: var(--ink);
+  color: var(--paper);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.55rem 2.6rem 0.55rem 1.1rem;
+  letter-spacing: 0.04em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
 }
+h2:not(.rule-heading) { border-left: 6px solid var(--red); padding-left: 0.8rem; }
 
 /* ---------- stamps, tags, receipts ---------- */
 
@@ -171,7 +205,7 @@ section { margin-bottom: 2.2rem; }
   color: var(--red);
   padding: 0.28rem 0.6rem;
   transform: rotate(-2deg);
-  border-radius: 3px;
+  border-radius: var(--cut-sm);
   background: rgba(244, 240, 230, 0.7);
 }
 .stamp.green { border-color: var(--green); color: var(--green); transform: rotate(1.5deg); }
@@ -183,14 +217,24 @@ section { margin-bottom: 2.2rem; }
   font-family: "IBM Plex Mono", monospace;
   font-weight: 600;
   font-size: 0.95rem;
-  padding: 0.45rem 0.85rem;
-  border: 1.5px dashed var(--ink);
-  border-radius: 3px;
+  padding: 0.5rem 0.95rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--cut-sm);
 }
 .receipt .r-source { font-size: 0.85rem; margin-top: 0.6rem; }
 .footer-cols { display: flex; flex-wrap: wrap; gap: 0.8rem 3rem; margin: 0.8rem 0; }
 .footer-cols nav { display: flex; flex-direction: column; gap: 0.3rem; font-family: "IBM Plex Mono", monospace; font-size: 0.92rem; }
 .footer-cols .footer-head { font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.78rem; margin: 0 0 0.2rem; color: var(--ink); }
+.footer-cols .footer-head::after {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 0.28rem;
+  background: var(--red);
+  transform: skewX(-24deg);
+  margin-top: 0.35rem;
+}
 .footer-cols a { color: var(--ink); }
 .footer-cols a:hover { color: var(--red); }
 
@@ -203,16 +247,19 @@ section { margin-bottom: 2.2rem; }
   text-transform: uppercase;
   background: var(--ink);
   color: var(--paper);
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.85rem 0.2rem 0.5rem;
   margin-bottom: 0.6rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 100%, 0 100%);
 }
 .exhibit.red { background: var(--red); }
 .exhibit.green { background: var(--green); }
 .exhibit.amber { background: var(--amber); }
 
 .receipt {
-  background: var(--card);
+  background-color: var(--card);
   border: 2px dashed var(--ink-soft);
+  border-radius: var(--cut);
+  box-shadow: 6px 6px 0 rgba(22, 21, 15, 0.14);
   padding: 1.1rem 1.2rem;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.98rem;
@@ -224,6 +271,7 @@ section { margin-bottom: 2.2rem; }
 .receipt .r-head {
   font-weight: 600;
   letter-spacing: 0.1em;
+  color: var(--red);
   border-bottom: 1px solid var(--rule);
   padding-bottom: 0.4rem;
   margin-bottom: 0.5rem;
@@ -247,11 +295,22 @@ section { margin-bottom: 2.2rem; }
 .card {
   background: var(--card);
   border: 1.5px solid var(--ink);
+  border-top: 5px solid var(--ink);
+  border-radius: var(--cut);
   padding: 1rem 1.1rem 1.1rem;
-  box-shadow: 4px 4px 0 rgba(22, 21, 15, 0.16);
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition: box-shadow 0.15s ease, border-top-color 0.15s ease;
 }
+.card:hover { box-shadow: 8px 8px 0 rgba(22, 21, 15, 0.2); border-top-color: var(--red); }
 .card h3 { margin-top: 0.3rem; }
 .card p { margin: 0.4rem 0; }
+
+/* staggered card tops on wide screens — the grid stops being a wall */
+@media (min-width: 64rem) {
+  .grid { margin-bottom: 2.4rem; }
+  .grid .card:nth-child(2) { transform: translateY(0.8rem); }
+  .grid .card:nth-child(3) { transform: translateY(1.6rem); }
+}
 
 .btn {
   display: inline-block;
@@ -264,15 +323,44 @@ section { margin-bottom: 2.2rem; }
   text-decoration: none;
   padding: 0.7rem 1.2rem;
   border: 2px solid var(--ink);
+  border-radius: var(--cut-sm);
+  box-shadow: 5px 5px 0 var(--red);
   margin: 0.3rem 0.5rem 0.3rem 0;
   cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
-.btn:hover { background: var(--red); border-color: var(--red); color: var(--paper); }
-.btn.alt { background: transparent; color: var(--ink); }
-.btn.alt:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--red); border-color: var(--red); color: var(--paper); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.alt { background: transparent; color: var(--ink); box-shadow: 5px 5px 0 rgba(22, 21, 15, 0.3); }
+.btn.alt:hover { background: var(--ink); color: var(--paper); box-shadow: 7px 7px 0 var(--red); }
 
-.hero { padding-top: 0.6rem; }
-.hero .lede { margin-top: 0.2rem; }
+/* ---------- hero: an ink panel cut on the diagonal ---------- */
+
+.hero {
+  position: relative;
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(
+    45deg, rgba(244, 240, 230, 0.045) 0 2px, transparent 2px 14px
+  );
+  color: var(--paper);
+  margin: 0 -1.25rem;
+  padding: 2.6rem 2rem 3.8rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.2rem), 0 100%);
+}
+.hero h1 { font-size: clamp(3rem, 8.5vw, 5.3rem); color: var(--paper); }
+.hero .kicker { background: var(--red); color: var(--paper); }
+.hero .lede { margin-top: 0.2rem; font-size: 1.5rem; color: var(--paper); }
+.hero a:not(.btn) {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+.hero a:not(.btn):hover { color: var(--paper); text-decoration-color: var(--paper); }
+.hero .btn { background: var(--red); border-color: var(--red); box-shadow: 5px 5px 0 rgba(244, 240, 230, 0.35); }
+.hero .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 var(--red); }
+.hero .btn.alt { background: transparent; color: var(--paper); border-color: var(--paper); box-shadow: 5px 5px 0 rgba(244, 240, 230, 0.25); }
+.hero .btn.alt:hover { background: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 var(--red); }
 
 .doors .card { border-top: 6px solid var(--ink); }
 .doors .card:nth-child(2) { border-top-color: var(--red); }
@@ -285,18 +373,20 @@ section { margin-bottom: 2.2rem; }
   gap: 0.7rem;
   margin: 1rem 0;
 }
-.method-stamps .arrow { font-family: "IBM Plex Mono", monospace; color: var(--ink-soft); }
+.method-stamps .arrow { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--red); }
 .method-stamps .stamp { font-size: 1rem; padding: 0.5rem 0.9rem; }
 
 .note-box {
-  border-left: 5px solid var(--amber);
+  border-left: 6px solid var(--amber);
   background: var(--paper-2);
+  border-radius: var(--cut);
   padding: 0.9rem 1.1rem;
   margin: 1.2rem 0;
 }
 .disclosure-box {
   border: 1.5px solid var(--ink);
   background: var(--card);
+  border-radius: var(--cut);
   padding: 1rem 1.2rem;
   margin: 1.2rem 0;
 }
@@ -304,7 +394,8 @@ section { margin-bottom: 2.2rem; }
 blockquote.script {
   margin: 1rem 0;
   padding: 0.9rem 1.2rem;
-  border-left: 5px solid var(--red);
+  border-left: 6px solid var(--red);
+  border-radius: var(--cut);
   background: var(--card);
   font-size: 1.15rem;
 }
@@ -324,15 +415,24 @@ table.obs th, table.obs td {
   text-align: left;
   vertical-align: top;
 }
-table.obs th { background: var(--paper-2); width: 34%; }
+table.obs th {
+  background: var(--ink);
+  color: var(--paper);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  width: 34%;
+}
 
 /* ---------- forms & tools ---------- */
 
 .tool {
   background: var(--card);
   border: 1.5px solid var(--ink);
+  border-top: 5px solid var(--ink);
+  border-radius: var(--cut);
   padding: 1.1rem 1.2rem;
-  box-shadow: 4px 4px 0 rgba(22, 21, 15, 0.16);
+  box-shadow: 4px 4px 0 var(--shadow);
   margin: 1rem 0 1.6rem;
 }
 .tool .field { margin-bottom: 0.9rem; }
@@ -351,6 +451,7 @@ table.obs th { background: var(--paper-2); width: 34%; }
   font-size: 1rem;
   padding: 0.5rem 0.6rem;
   border: 1.5px solid var(--ink);
+  border-radius: var(--cut-sm);
   background: #fff;
   color: var(--ink);
 }
@@ -364,6 +465,7 @@ button.btn { font-family: "Oswald", sans-serif; }
 .print-block {
   background: #fff;
   border: 1.5px solid var(--ink);
+  border-radius: var(--cut);
   padding: 1.4rem 1.5rem;
   margin: 1.4rem 0;
 }
@@ -399,9 +501,12 @@ button.btn { font-family: "Oswald", sans-serif; }
 @media (max-width: 40rem) {
   body { font-size: 1.05rem; }
   .masthead { padding-top: 0.8rem; }
-  .wordmark { font-size: 1.5rem; }
+  .wordmark { font-size: 1.6rem; }
   .site-nav { gap: 0.2rem 0.8rem; font-size: 0.86rem; }
   main { padding: 1.1rem 1rem 2.2rem; }
+  .hero { margin: 0 -1rem; padding: 1.9rem 1.1rem 3.2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 13vw, 3.4rem); }
+  .rule-heading { padding-right: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -417,6 +522,14 @@ button.btn { font-family: "Oswald", sans-serif; }
   main { max-width: none; padding: 0; }
   a { color: #000; text-decoration: none; }
   .card, .tool, .receipt { box-shadow: none; }
+
+  /* the hero panel and banners are screen clothing; print the words plainly */
+  .hero { background: none; color: #000; clip-path: none; margin: 0; padding: 0; }
+  .hero h1, .hero .lede { color: #000; }
+  .hero .btn { box-shadow: none; }
+  .kicker { background: none; color: var(--red); clip-path: none; padding: 0; }
+  .rule-heading { background: none; color: #000; clip-path: none; padding: 0 0 0.35rem; border-bottom: 2px solid #000; width: auto; }
+  h1::after { display: none; }
 
   .print-block { border: none; padding: 0; margin: 0 0 2rem; page-break-after: always; }
   .print-block:last-child { page-break-after: auto; }

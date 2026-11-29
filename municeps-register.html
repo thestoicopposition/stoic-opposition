@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Municeps · Register — Demonstration</title>
+<!--
+  MUNICEPS · REGISTER — founding module demo of the civic suite of
+  The Stoic Opposition. Single-file demonstration build.
+  Code: GNU AGPLv3. The name Municeps is held by The Stoic Opposition;
+  forks must rename (see TRADEMARK policy in the suite charter).
+  VESPER · the evening watch
+-->
+<style>
+  :root{
+    --navy:#0d151c; --navy2:#14202b; --gold:#e8b33d; --ink:#1c2733;
+    --paper:#f7f4ec; --card:#ffffff; --line:#d8d2c2; --muted:#5c6a76;
+    --good:#1e7a3c; --warn-bg:#fdf3d7; --warn-line:#e8b33d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+  .demo-banner{background:var(--warn-bg);border-bottom:2px solid var(--warn-line);padding:10px 16px;font-size:14px;text-align:center}
+  .demo-banner strong{letter-spacing:.06em}
+  header{background:var(--navy);color:#fff;padding:22px 16px 18px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 16px}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+  .mark{font-size:26px;font-weight:800;letter-spacing:.14em}
+  .mark .tm{color:var(--gold);font-size:13px;vertical-align:super;letter-spacing:0}
+  .module{color:var(--gold);font-weight:700;letter-spacing:.22em;font-size:15px}
+  .sub{width:100%;color:#c9d4de;font-size:14px;margin-top:2px}
+  nav.tabs{background:var(--navy2);padding:0 16px}
+  nav.tabs .wrap{display:flex;gap:4px;padding:0 16px}
+  .tab{background:none;border:none;color:#c9d4de;font-size:15px;font-weight:600;padding:12px 16px;cursor:pointer;border-bottom:3px solid transparent}
+  .tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--gold)}
+  main{padding:24px 16px 40px}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:17px;margin:22px 0 8px}
+  .lede{color:var(--muted);margin:0 0 16px;max-width:65ch}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .program{border:2px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff}
+  .program[aria-checked="true"]{border-color:var(--gold);background:#fffdf4}
+  .program h3{margin:0 0 4px;font-size:16px}
+  .program .meta{color:var(--muted);font-size:13px}
+  .program .fee{font-weight:800;font-size:18px;margin-top:6px}
+  .spots{font-size:13px;font-weight:600}
+  .spots.low{color:#b3261e}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+  fieldset{border:1px solid var(--line);border-radius:10px;margin:16px 0 0;padding:10px 14px 14px}
+  legend{font-size:13px;font-weight:700;padding:0 6px}
+  .radio-row{display:flex;gap:10px;flex-wrap:wrap}
+  .radio-pill{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600;background:#fff}
+  .radio-pill[aria-checked="true"]{border-color:var(--gold);background:#fffdf4}
+  .receipt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:#fffdf7;border:1px dashed var(--line);border-radius:8px;padding:14px}
+  .receipt .row{display:flex;justify-content:space-between;padding:3px 0}
+  .receipt .row.total{border-top:1.5px solid var(--ink);margin-top:8px;padding-top:8px;font-weight:800}
+  .receipt .zero{color:var(--good);font-weight:700}
+  .compare{font-size:13.5px}
+  .compare table{width:100%;border-collapse:collapse}
+  .compare th,.compare td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+  .compare th:first-child,.compare td:first-child{text-align:left}
+  .compare .us{font-weight:800;color:var(--good)}
+  .fineprint{font-size:12px;color:var(--muted);margin-top:8px}
+  button.primary{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+  button.primary:hover{background:var(--navy2)}
+  button.ghost{background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}
+  .err{color:#b3261e;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
+  table.roster{width:100%;border-collapse:collapse;font-size:14px}
+  table.roster th,table.roster td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+  .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+  .b-paid{background:#e2f2e6;color:var(--good)}
+  .b-plan{background:#fdf3d7;color:#7a5b00}
+  .b-wait{background:#e8edf2;color:var(--navy)}
+  .b-cash{background:#e2f2e6;color:var(--good)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .stat .n{font-size:24px;font-weight:800}
+  .stat .k{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.03em}
+  .audit{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--navy);color:#c9d4de;border-radius:10px;padding:14px;overflow-x:auto}
+  .audit .h{color:var(--gold)}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .rule{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:13.5px}
+  .rule strong{display:block;margin-bottom:3px}
+  footer{background:var(--navy);color:#c9d4de;padding:22px 16px;font-size:13px}
+  footer .wrap{display:grid;gap:6px}
+  .hidden{display:none}
+  .confirm-check{font-size:40px;color:var(--good);line-height:1}
+  a{color:#0b5cad}
+</style>
+</head>
+<body>
+
+<div class="demo-banner" role="note">
+  <strong>DEMONSTRATION — DEVELOPMENT BUILD.</strong>
+  All people, teams, prices of programs, and records below are synthetic.
+  No real registration, payment, or data collection takes place.
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="mark">MUNICEPS<span class="tm">™</span></div>
+    <div class="module">REGISTER</div>
+    <div class="sub">Module 1 of the civic suite of The Stoic Opposition — registration for leagues, recreation departments, schools, and congregations. The public body owns the software, the data, and the name.</div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Demo views">
+  <div class="wrap">
+    <button class="tab" id="tab-register" aria-selected="true" onclick="showView('register')">Register a player</button>
+    <button class="tab" id="tab-desk" aria-selected="false" onclick="showView('desk')">Registrar's desk</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ REGISTER VIEW ============ -->
+  <section id="view-register">
+    <h1>Spring registration — City of Alder Creek Parks &amp; Recreation</h1>
+    <p class="lede">Alder Creek is a fictional city; its fees are set by its own
+    published fee schedule, as any adopting body's would be. What Register adds
+    to the fee is shown on this page, in full, before anyone pays: <strong>nothing</strong>.</p>
+
+    <div class="grid">
+      <div>
+        <h2>1 · Choose a program</h2>
+        <div id="programs" role="radiogroup" aria-label="Programs"></div>
+
+        <h2>2 · Player and guardian</h2>
+        <div class="card">
+          <label for="f-player">Player's full name</label>
+          <input id="f-player" autocomplete="off" placeholder="e.g. June Calloway">
+          <label for="f-dob">Player's date of birth</label>
+          <input id="f-dob" type="date">
+          <label for="f-guardian">Guardian's full name</label>
+          <input id="f-guardian" autocomplete="off" placeholder="e.g. Mara Calloway">
+          <label for="f-email">Guardian's email (for confirmations)</label>
+          <input id="f-email" type="email" autocomplete="off" placeholder="guardian@example.org">
+          <label for="f-phone">Guardian's phone</label>
+          <input id="f-phone" type="tel" autocomplete="off" placeholder="(555) 014-2200">
+          <label for="f-emergency">Emergency contact (name and phone)</label>
+          <input id="f-emergency" autocomplete="off" placeholder="e.g. Tom Calloway · (555) 014-2211">
+        </div>
+
+        <h2>3 · How the fee is paid</h2>
+        <fieldset>
+          <legend>Payment plan</legend>
+          <div class="radio-row" role="radiogroup" aria-label="Payment plan">
+            <div class="radio-pill" id="plan-full" role="radio" aria-checked="true" tabindex="0" onclick="setPlan('full')">Pay in full</div>
+            <div class="radio-pill" id="plan-inst" role="radio" aria-checked="false" tabindex="0" onclick="setPlan('inst')">3 monthly installments</div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Payment method</legend>
+          <div class="radio-row" role="radiogroup" aria-label="Payment method">
+            <div class="radio-pill" id="m-card" role="radio" aria-checked="true" tabindex="0" onclick="setMethod('card')">Card</div>
+            <div class="radio-pill" id="m-cash" role="radio" aria-checked="false" tabindex="0" onclick="setMethod('cash')">Cash or check at the rec office</div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div>
+        <h2>The receipt, before you pay</h2>
+        <div class="receipt" id="receipt" aria-live="polite"></div>
+        <p class="fineprint">Card processing is passed through at the processor's
+        actual cost and printed here as its own line — Register keeps none of it.
+        Cash and check are recorded with the same receipt and the same audit entry,
+        and carry no fee of any kind.</p>
+
+        <h2>What the incumbent charges for the same registration</h2>
+        <div class="card compare" id="compare"></div>
+        <p class="fineprint">Incumbent figures are the published rates documented in
+        The Stoic Opposition's landscape research (Nov 2026): a per-payment service
+        fee of 3.25% + $2.00 charged by a dominant youth-sports platform, and a
+        $3.00 per-checkout fee charged by another — including on cash and paper
+        registrations. Register's service fee is $0 under every plan and method.</p>
+
+        <div class="err" id="form-err" role="alert"></div>
+        <button class="primary" id="submit-btn" onclick="submitRegistration()">Complete registration</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONFIRMATION ============ -->
+  <section id="view-confirm" class="hidden">
+    <div class="confirm-check">✓</div>
+    <h1>Registered.</h1>
+    <p class="lede" id="confirm-text"></p>
+    <div class="grid">
+      <div class="receipt" id="confirm-receipt"></div>
+      <div class="card">
+        <h3 style="margin-top:0">Written to the audit log</h3>
+        <p style="font-size:14px">Every registration, payment, waiver, and export in
+        Register is an entry in an append-only, hash-chained audit log — the same
+        pattern as SURNIA's. The entry for this registration:</p>
+        <div class="audit" id="confirm-audit"></div>
+        <p style="font-size:14px">A confirmation has been “sent” to the guardian's
+        email (in this demonstration, nothing leaves the page).</p>
+        <button class="ghost" onclick="showView('desk')">See it on the registrar's desk →</button>
+        <button class="ghost" onclick="resetForm()">Register another player</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTRAR VIEW ============ -->
+  <section id="view-desk" class="hidden">
+    <h1>Registrar's desk — Alder Creek Parks &amp; Recreation</h1>
+    <p class="lede">Everything the registrar sees, the registrar can export.
+    The data belongs to the department — on exit, on demand, at no charge,
+    in open formats. That is a standing rule of the suite, not a feature tier.</p>
+
+    <div class="stats" id="desk-stats"></div>
+
+    <h2>Roster — U10 Coed Soccer, Spring</h2>
+    <div class="card" style="overflow-x:auto">
+      <table class="roster" id="roster-table">
+        <thead><tr><th>Player</th><th>Guardian</th><th>Plan</th><th>Method</th><th>Status</th><th>Receipt</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>The fee ledger</h2>
+    <div class="receipt" id="desk-ledger"></div>
+
+    <h2>Export</h2>
+    <div class="card">
+      <p style="margin-top:0;font-size:14.5px">One click, everything, in open formats.
+      No export fee. No deletion clock. No permission required from the steward —
+      the department's records were never the steward's to hold.</p>
+      <button class="ghost" onclick="exportCSV()">Download the full roster (CSV)</button>
+      <span id="export-note" style="font-size:13px;color:var(--muted);margin-left:10px"></span>
+    </div>
+
+    <h2>Audit log (most recent)</h2>
+    <div class="audit" id="desk-audit"></div>
+  </section>
+
+  <!-- ============ RULES ============ -->
+  <h2 style="margin-top:34px">The standing rules — what makes it not-them</h2>
+  <div class="rules">
+    <div class="rule"><strong>1 · Published prices, or no price</strong>The software costs $0. Any service offered under the name states its price in public, in advance.</div>
+    <div class="rule"><strong>2 · Payments at cost</strong>The payer sees the processor's actual cost as a line item. The suite takes no percentage and adds no “convenience fee” — and never charges a fee on money it did not process.</div>
+    <div class="rule"><strong>3 · Your data is yours</strong>Full export in open formats at any time, at no charge, including after cancellation. No export fees, no deletion clocks.</div>
+    <div class="rule"><strong>4 · No traps</strong>No exclusivity, no renewal by silence, no price escalators written into terms.</div>
+    <div class="rule"><strong>5 · Honest labels</strong>Development builds say so. This page is a demonstration with synthetic data, and says so at the top.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">MUNICEPS™ · REGISTER</strong> — a module of the civic suite of The Stoic Opposition.</div>
+    <div>Code: GNU AGPLv3 — free to use, fork, and modify; a vendor cannot close it and sell it back. The names Municeps and Register are held by The Stoic Opposition; forks must rename unless permitted.</div>
+    <div>Status: DEVELOPMENT BUILD — NOT DEPLOYMENT-READY. Demonstration only; synthetic data; no real registration or payment takes place.</div>
+    <div>Built in the open, with AI assistance, disclosed as everything on this project is.</div>
+  </div>
+</footer>
+
+<script>
+/* VESPER · the evening watch — Register demo logic. Synthetic data only. */
+"use strict";
+
+/* ---------- Synthetic program catalogue (fictional body, fictional fees) ---------- */
+const PROGRAMS = [
+  { id:"soccer", name:"U10 Coed Soccer — Spring", detail:"Ages 8–10 · Tue/Thu evenings · Alder Creek fields", fee:100, capacity:18 },
+  { id:"tball",  name:"T-Ball — Spring",          detail:"Ages 5–6 · Saturday mornings · Alder Creek fields",  fee:65,  capacity:24 },
+  { id:"softball",name:"Adult Softball — Summer", detail:"Ages 18+ · Friday nights · League play",             fee:85,  capacity:40 }
+];
+
+/* ---------- Seed roster (synthetic people) ---------- */
+let roster = [
+  { player:"Theo Alvarez",  guardian:"Rosa Alvarez",   program:"soccer", plan:"full", method:"card", status:"Paid",        receipt:"REG-2026-0101" },
+  { player:"Priya Nair",     guardian:"Dev Nair",       program:"soccer", plan:"inst", method:"card", status:"Plan · 1 of 3", receipt:"REG-2026-0102" },
+  { player:"Marcus Webb",    guardian:"Denise Webb",    program:"soccer", plan:"full", method:"cash", status:"Paid",        receipt:"REG-2026-0103" },
+  { player:"Ellie Sandoval", guardian:"Ana Sandoval",   program:"soccer", plan:"inst", method:"card", status:"Plan · 2 of 3", receipt:"REG-2026-0104" },
+  { player:"Jonah Fields",   guardian:"Kate Fields",    program:"soccer", plan:"full", method:"card", status:"Paid",        receipt:"REG-2026-0105" },
+  { player:"Amara Diallo",   guardian:"Fatou Diallo",   program:"soccer", plan:"full", method:"cash", status:"Paid",        receipt:"REG-2026-0106" },
+  { player:"Sam Whitaker",   guardian:"Paul Whitaker",  program:"soccer", plan:"inst", method:"card", status:"Plan · 1 of 3", receipt:"REG-2026-0107" },
+  { player:"Lucia Herrera",  guardian:"Miguel Herrera", program:"soccer", plan:"full", method:"card", status:"Waitlisted",  receipt:"REG-2026-0108" }
+];
+let receiptSeq = 109;
+
+/* ---------- Audit chain (toy hash, append-only, in-page) ---------- */
+function fnv(str){ let h = 0x811c9dc5; for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8,"0"); }
+let audit = [];
+function chainEntry(action, detail){
+  const prev = audit.length ? audit[audit.length-1].hash : "genesis0";
+  const body = prev + "|" + action + "|" + detail;
+  const entry = { n: audit.length + 1, action, detail, hash: fnv(body), prev };
+  audit.push(entry);
+  return entry;
+}
+chainEntry("SEASON_OPENED", "Spring registration opened · 3 programs · fee schedule v2026.1 (published)");
+chainEntry("EXPORT", "Roster export by registrar · CSV · fee charged: $0.00");
+
+/* ---------- Selection state ---------- */
+let sel = { program:"soccer", plan:"full", method:"card" };
+function program(){ return PROGRAMS.find(p => p.id === sel.program); }
+function rosterCount(id){ return roster.filter(r => r.program === id && r.status !== "Waitlisted").length; }
+function waitCount(id){ return roster.filter(r => r.program === id && r.status === "Waitlisted").length; }
+
+/* ---------- Fee math ----------
+   Register: service fee $0, always. Card processing passed through at cost
+   (illustrative processor rate 2.9% + $0.30 per payment, labeled as such).
+   Incumbent model, from the landscape research (Nov 2026): per-payment
+   service fee 3.25% + $2.00 (dominant youth-sports platform, published);
+   $3.00 per checkout incl. cash/paper (another dominant platform, published). */
+const PROC_RATE = 0.029, PROC_FLAT = 0.30;      /* illustrative processor cost */
+const INC_RATE  = 0.0325, INC_FLAT = 2.00;      /* incumbent per-payment fee */
+const INC_CHECKOUT = 3.00;                      /* incumbent per-checkout fee */
+const money = n => "$" + n.toFixed(2);
+function payments(fee, plan){ if (plan === "full") return [fee]; const base = Math.floor(fee/3*100)/100; return [base, base, +(fee - 2*base).toFixed(2)]; }
+function procCost(fee, plan, method){ if (method !== "card") return 0; return payments(fee, plan).reduce((s,p) => s + p*PROC_RATE + PROC_FLAT, 0); }
+function incumbentService(fee, plan){ return payments(fee, plan).reduce((s,p) => s + p*INC_RATE + INC_FLAT, 0); }
+
+/* ---------- Rendering ---------- */
+function renderPrograms(){
+  document.getElementById("programs").innerHTML = PROGRAMS.map(p => {
+    const left = p.capacity - rosterCount(p.id);
+    const spots = left > 0 ? left + " of " + p.capacity + " places open" : "Full — waitlist open (" + waitCount(p.id) + " waiting)";
+    return '<div class="program" role="radio" tabindex="0" aria-checked="' + (sel.program===p.id) + '" onclick="setProgram(\'' + p.id + '\')">'
+      + "<h3>" + p.name + "</h3><div class='meta'>" + p.detail + "</div>"
+      + "<div class='fee'>" + money(p.fee) + " <span style='font-weight:400;font-size:13px;color:var(--muted)'>program fee</span></div>"
+      + "<div class='spots" + (left<=3 ? " low":"") + "'>" + spots + "</div></div>";
+  }).join("");
+}
+function renderReceipt(){
+  const p = program(), fee = p.fee;
+  const proc = procCost(fee, sel.plan, sel.method);
+  const planLabel = sel.plan === "full" ? "Pay in full" : "3 monthly installments of " + payments(fee,"inst").map(money).join(" / ");
+  let rows = ""
+    + "<div class='row'><span>" + p.name + "</span><span>" + money(fee) + "</span></div>"
+    + "<div class='row'><span>Payment plan</span><span>" + planLabel + "</span></div>"
+    + "<div class='row'><span>Register service fee</span><span class='zero'>$0.00</span></div>";
+  if (sel.method === "card") rows += "<div class='row'><span>Card processing — at cost, kept by Register: $0</span><span>" + money(proc) + "</span></div>";
+  else rows += "<div class='row'><span>Cash / check fee</span><span class='zero'>$0.00</span></div>";
+  rows += "<div class='row total'><span>Total due today</span><span>" + money(sel.plan === "full" ? fee + proc : payments(fee,"inst")[0] + (sel.method==="card" ? payments(fee,"inst")[0]*PROC_RATE + PROC_FLAT : 0)) + "</span></div>";
+  if (sel.plan === "inst") rows += "<div class='row'><span>Total over the plan (fee + processing)</span><span>" + money(fee + proc) + "</span></div>";
+  document.getElementById("receipt").innerHTML = rows;
+}
+function renderCompare(){
+  const fee = program().fee;
+  const incFull = incumbentService(fee, "full"), incInst = incumbentService(fee, "inst");
+  document.getElementById("compare").innerHTML =
+    "<table><tr><th></th><th>Pay in full</th><th>3 installments</th><th>Cash / paper</th></tr>"
+    + "<tr><td>Incumbent platform's service fees</td><td>" + money(incFull) + "</td><td>" + money(incInst) + "</td><td>" + money(INC_CHECKOUT) + "</td></tr>"
+    + "<tr class='us'><td>Register's service fees</td><td>$0.00</td><td>$0.00</td><td>$0.00</td></tr></table>"
+    + "<div class='fineprint'>The installment column is the point: a per-payment fee taxes the "
+    + "family that needs a plan precisely because it needs one. Register charges no per-payment fee, "
+    + "so the plan costs the family nothing extra.</div>";
+}
+function renderAll(){ renderPrograms(); renderReceipt(); renderCompare(); }
+
+/* ---------- Controls ---------- */
+function setProgram(id){ sel.program = id; renderAll(); }
+function setPlan(plan){
+  sel.plan = plan;
+  document.getElementById("plan-full").setAttribute("aria-checked", plan==="full");
+  document.getElementById("plan-inst").setAttribute("aria-checked", plan==="inst");
+  renderAll();
+}
+function setMethod(m){
+  sel.method = m;
+  document.getElementById("m-card").setAttribute("aria-checked", m==="card");
+  document.getElementById("m-cash").setAttribute("aria-checked", m==="cash");
+  renderAll();
+}
+function showView(v){
+  ["register","confirm","desk"].forEach(x => document.getElementById("view-"+x).classList.toggle("hidden", x !== v && !(v==="register" && x==="confirm" && false)));
+  document.getElementById("view-register").classList.toggle("hidden", v !== "register");
+  document.getElementById("view-confirm").classList.toggle("hidden", v !== "confirm");
+  document.getElementById("view-desk").classList.toggle("hidden", v !== "desk");
+  document.getElementById("tab-register").setAttribute("aria-selected", v !== "desk");
+  document.getElementById("tab-desk").setAttribute("aria-selected", v === "desk");
+  if (v === "desk") renderDesk();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Submission ---------- */
+function submitRegistration(){
+  const player = document.getElementById("f-player").value.trim();
+  const guardian = document.getElementById("f-guardian").value.trim();
+  const email = document.getElementById("f-email").value.trim();
+  const err = document.getElementById("form-err");
+  if (!player || !guardian || !email){ err.textContent = "Three fields are required to register: the player's name, the guardian's name, and an email for the confirmation."; return; }
+  err.textContent = "";
+  const p = program();
+  const full = rosterCount(p.id) >= p.capacity;
+  const receiptNo = "REG-2026-0" + receiptSeq++;
+  const status = full ? "Waitlisted" : (sel.plan === "full" ? "Paid" : "Plan · 1 of 3");
+  roster.push({ player, guardian, program:p.id, plan:sel.plan, method:sel.method, status, receipt:receiptNo });
+  const proc = procCost(p.fee, sel.plan, sel.method);
+  const entry = chainEntry(full ? "WAITLISTED" : "REGISTRATION",
+    receiptNo + " · " + player + " · " + p.name + " · fee " + money(p.fee) + " · service fee $0.00 · processing at cost " + money(proc));
+  document.getElementById("confirm-text").innerHTML = full
+    ? "<strong>" + player + "</strong> is on the waitlist for <strong>" + p.name + "</strong> — the program is full. No payment is taken for a waitlist place, by anyone, ever. If a place opens, the registrar works down this list in order, and the list is in the audit log."
+    : "<strong>" + player + "</strong> is registered for <strong>" + p.name + "</strong>. The confirmation names the program, the plan, and every cent — including the cents Register did not take.";
+  document.getElementById("confirm-receipt").innerHTML =
+    "<div class='row'><span>Receipt</span><span>" + receiptNo + "</span></div>"
+    + "<div class='row'><span>Program fee</span><span>" + money(p.fee) + "</span></div>"
+    + "<div class='row'><span>Register service fee</span><span class='zero'>$0.00</span></div>"
+    + "<div class='row'><span>Card processing (at cost)</span><span>" + money(proc) + "</span></div>"
+    + "<div class='row total'><span>Status</span><span>" + status + "</span></div>";
+  document.getElementById("confirm-audit").innerHTML =
+    "<span class='h'>#" + entry.n + "</span> " + entry.action + " — " + entry.detail + "<br>hash <span class='h'>" + entry.hash + "</span> · prev " + entry.prev;
+  showView("confirm");
+}
+function resetForm(){
+  ["f-player","f-dob","f-guardian","f-email","f-phone","f-emergency"].forEach(id => document.getElementById(id).value = "");
+  renderAll(); showView("register");
+}
+
+/* ---------- Registrar's desk ---------- */
+function renderDesk(){
+  const soccer = roster.filter(r => r.program === "soccer");
+  const collected = roster.reduce((s,r) => s + (r.status === "Waitlisted" ? 0 : PROGRAMS.find(p=>p.id===r.program).fee), 0);
+  const procTotal = roster.reduce((s,r) => s + (r.status === "Waitlisted" ? 0 : procCost(PROGRAMS.find(p=>p.id===r.program).fee, r.plan, r.method)), 0);
+  document.getElementById("desk-stats").innerHTML =
+    "<div class='stat'><div class='n'>" + roster.filter(r=>r.status!=="Waitlisted").length + "</div><div class='k'>REGISTRATIONS (ALL PROGRAMS)</div></div>"
+    + "<div class='stat'><div class='n'>" + roster.filter(r=>r.status==="Waitlisted").length + "</div><div class='k'>WAITLISTED</div></div>"
+    + "<div class='stat'><div class='n'>" + money(collected) + "</div><div class='k'>PROGRAM FEES COLLECTED</div></div>"
+    + "<div class='stat'><div class='n'>$0.00</div><div class='k'>KEPT BY THE PLATFORM</div></div>";
+  document.querySelector("#roster-table tbody").innerHTML = soccer.map(r =>
+    "<tr><td>" + r.player + "</td><td>" + r.guardian + "</td><td>" + (r.plan==="full" ? "In full" : "3 installments") + "</td><td>"
+    + (r.method==="card" ? "Card" : "Cash / check") + "</td><td><span class='badge "
+    + (r.status==="Paid" ? "b-paid" : r.status==="Waitlisted" ? "b-wait" : "b-plan") + "'>" + r.status + "</span></td><td>" + r.receipt + "</td></tr>").join("");
+  document.getElementById("desk-ledger").innerHTML =
+    "<div class='row'><span>Program fees collected for the department</span><span>" + money(collected) + "</span></div>"
+    + "<div class='row'><span>Card processing passed through at cost (kept by Register: $0)</span><span>" + money(procTotal) + "</span></div>"
+    + "<div class='row'><span>Service fees charged to families</span><span class='zero'>$0.00</span></div>"
+    + "<div class='row'><span>Export fees</span><span class='zero'>$0.00</span></div>"
+    + "<div class='row total'><span>Kept by the platform, all-in</span><span class='zero'>$0.00</span></div>";
+  document.getElementById("desk-audit").innerHTML = audit.slice(-6).reverse().map(e =>
+    "<span class='h'>#" + e.n + "</span> " + e.action + " — " + e.detail + " · hash <span class='h'>" + e.hash + "</span>").join("<br>");
+}
+function exportCSV(){
+  const head = "player,guardian,program,plan,method,status,receipt,program_fee,register_service_fee";
+  const lines = roster.map(r => [r.player, r.guardian, PROGRAMS.find(p=>p.id===r.program).name, r.plan, r.method, r.status, r.receipt, PROGRAMS.find(p=>p.id===r.program).fee.toFixed(2), "0.00"].map(v => '"' + String(v).replace(/"/g,'""') + '"').join(","));
+  const blob = new Blob([head + "\n" + lines.join("\n")], { type:"text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "alder-creek-roster-demo.csv"; a.click();
+  URL.revokeObjectURL(a.href);
+  const e = chainEntry("EXPORT", "Full roster export by registrar · CSV · " + roster.length + " records · fee charged: $0.00");
+  document.getElementById("export-note").textContent = "Exported " + roster.length + " records — audit entry #" + e.n + ", fee $0.00.";
+  renderDesk();
+}
+
+renderAll();
+</script>
+</body>
+</html>

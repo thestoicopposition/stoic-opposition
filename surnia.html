@@ -294,9 +294,19 @@
       any variant, and needs <strong>no cell plan at all</strong>. Hot lists
       go in and reads come out <strong>by cable at the shop dock</strong>
       &mdash; the export is verified, then the on-device copy is deleted.
-      Every read is stored encrypted on the phone, tagged as a mobile read
-      with its unit ID, and joins the same audit chain as a fixed
-      camera&rsquo;s when it is ingested.</p>
+      What the phone keeps is a per-device choice, set in the app&rsquo;s
+      Settings. In <strong>Hotlist-only</strong> mode (the default), every
+      read is checked against the hot list and a non-match is discarded on
+      the spot &mdash; no record, no image, nothing kept; a match is
+      recorded and alerts. In <strong>Store all scans</strong> mode (a
+      deliberate opt-in), every read is stored encrypted on the phone,
+      tagged as a mobile read with its unit ID &mdash; each with a small,
+      low-quality still of the plate itself (the plate region only,
+      cropped close and shrunk &mdash; never the whole car, never the
+      whole scene), under the same 14-day retention &mdash; and joins the
+      same audit chain as a fixed camera&rsquo;s when it is ingested. The
+      mode a phone ran under is shown on its status screen and named in
+      every export.</p>
     </div>
   </div>
   <table class="compare" aria-label="SURNIA Mobile Kit cost comparison">
@@ -346,6 +356,11 @@
     penetration test and the city attorney&rsquo;s answers &mdash;
     stand unchanged.</p>
   </div>
+  <p>Anyone can try the read-and-alert rule in a browser: the
+  <a href="surnia-tester.html">SURNIA web tester</a> runs the same rule on a
+  lighter engine, entirely on your own device &mdash; nothing you scan is
+  uploaded anywhere.</p>
+  <p><a class="btn alt" href="surnia-tester.html">Try the Web Tester</a></p>
 </section>
 
 <section aria-label="Fixed and mobile">

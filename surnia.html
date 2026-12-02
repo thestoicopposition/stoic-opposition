@@ -282,7 +282,7 @@
     <img class="app-icon" src="assets/surnia-app-icon.svg" alt="The SURNIA Mobile app icon — the SURNIA owl on a dusk-navy rounded square">
     <div>
       <p><span class="exhibit green">SURNIA Mobile &middot; AGPLv3</span>
-      &nbsp;<span class="stamp amber">Proof of concept</span></p>
+      &nbsp;<span class="stamp amber">Development build &middot; field-tested Dec 2, 2026</span></p>
       <p><strong>SURNIA Mobile</strong> is the engine of the
       <strong>SURNIA Mobile Kit</strong>: a complete mobile plate-reader
       package built from commodity pay-as-you-go Android phones instead of
@@ -312,18 +312,39 @@
   cars. Full sourcing is in <a href="surnia-kit.html">the kit one-pager</a>.</p>
   <div class="receipt">
     <p class="r-head">RECEIPT &mdash; THE APP, HONEST STATUS</p>
-    <p>STATE: PROOF OF CONCEPT &mdash; a built, debug-signed test build,
-    verified on the build host and in an emulator<br>
-    NOT YET DONE: the current build has not run on a physical device. The
-    test phone has not arrived yet. The demo&rsquo;s PLT 731 HIT screen has
-    not yet been seen on any device.</p>
-    <p class="r-result">NOT RUN ON A REAL PHONE &mdash; YET</p>
-    <p class="r-source">That is stated here, in the open, because it is true
-    and because this project does not dress up a proof of concept as a
-    product. The phone test is the next step for the app, and its result
-    will be posted here either way. The app is not offered as a public
-    download; it is a proof of concept, and downloads follow testing, not
-    the other way around.</p>
+    <p>STATE: FIELD-TESTED ON A REAL PHONE &mdash; December 2, 2026, on a
+    Samsung Galaxy A16, in daylight at close range, against a voluntary
+    two-plate demo list: the builder&rsquo;s own vehicles<br>
+    THE NUMBERS, from the instrumented test build&rsquo;s frame-level log:
+    85 reads in one session; the two hot-list plates read exactly 22 and
+    15 times; the alert rule (two exact reads within five seconds)
+    satisfied 0.76 seconds and 0.28 seconds after each plate&rsquo;s
+    first exact read; zero false exact matches in the session &mdash; and
+    none across roughly 200 candidate frames logged December
+    1&ndash;2. Look-alike reads were displayed and never alerted. That
+    morning, on the previous pipeline, the same phone had produced the
+    two exact reads of one plate 24.2 seconds apart &mdash; a miss. The
+    current pipeline removed that miss pattern.<br>
+    THE PATROL BUILD, run the same afternoon, alerted almost immediately
+    in landscape and portrait. That part is the operator&rsquo;s direct
+    report, stated as such: the patrol build&rsquo;s reads stay in its
+    encrypted on-device store and are not exported, so it is reported,
+    not logged.<br>
+    NOT YET DONE: drive-by speed, night or infrared light, longer
+    distances, rain or glare, oblique angles, battery and heat over a
+    long patrol, and iOS &mdash; none of it tested yet. Two more honest
+    limits: the second OCR engine contributed no exact reads in testing
+    &mdash; the on-device recognizer carries the pipeline, and no
+    dual-engine claim is made &mdash; and the test build&rsquo;s session
+    video currently records empty files, so the evidence is the logged
+    reads and the still frames.</p>
+    <p class="r-result">RUN ON A REAL PHONE &mdash; STILL A DEVELOPMENT BUILD, NOT DEPLOYMENT-READY</p>
+    <p class="r-source">An earlier version of this page promised the
+    phone test&rsquo;s result would be posted here either way. It has
+    been. The app is still not offered as a public download, and the
+    gates in the stewardship section below &mdash; the independent
+    penetration test and the city attorney&rsquo;s answers &mdash;
+    stand unchanged.</p>
   </div>
 </section>
 
@@ -360,7 +381,7 @@
   is temporary by design: until an agency adopts it, tests it properly, and
   makes it theirs.</p>
   <p>In his own framing: he built it himself to see if it could be done. It
-  could. It has <strong>never been tested with live plate data</strong>, and
+  could. It has <strong>never been run on live law-enforcement data</strong> &mdash; its only field test, on December 2, 2026, read the builder&rsquo;s own two vehicles, on a demo list he volunteered himself for, and
   he honestly doesn&rsquo;t know what to do from here &mdash; which is part
   of why it is published in the open, under a license that keeps it open.
   Adoption and proper testing by an agency is the next step, and that is
@@ -389,6 +410,11 @@
     <a class="btn alt" href="surnia-kit.html">The Mobile Kit One-Pager</a>
     <a class="btn alt" href="tools.html">All the Tools</a>
   </p>
+  <p class="small">SURNIA is one of a family of free, open-source civic
+  tools published by The Stoic Opposition &mdash; the
+  <a href="municeps-register.html">Municeps Civic Suite</a>, free
+  replacements for software cities rent. See
+  <a href="tools.html">all the tools</a>.</p>
 </section>
 
 <section aria-label="How this was built">

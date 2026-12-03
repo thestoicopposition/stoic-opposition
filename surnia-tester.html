@@ -51,11 +51,15 @@
   &nbsp;<span class="stamp amber">Web tester &middot; development build</span></p>
   <p class="lede" style="margin-left:auto;margin-right:auto;">This page is the public
   tester for SURNIA: the same read-and-alert rule as the phone app, running in a
-  web page, so anyone can see what it does. It runs entirely on your device —
+  web page, so anyone with access can see exactly what it does. It runs entirely on your device —
   nothing you scan is uploaded anywhere.</p>
   <p>
-    <a class="btn try-btn" href="https://surnia-field-kit.pages.dev/ocr-tester/">Open the SURNIA Tester</a>
+    <a class="btn try-btn" href="https://surnia-field-kit.pages.dev/portal/">Open the SURNIA Front Door</a>
   </p>
+  <p class="small" style="margin-left:auto;margin-right:auto;">One link is the
+  whole doorway now: the Front Door carries the tester, every gated build, the
+  Android tester app, and the full project record — all behind the same
+  approved sign-in. If you share one link, share that one.</p>
   <p class="small" style="margin-left:auto;margin-right:auto;">The working builds
   now ask you to sign in, and access is granted one person at a time — a plate
   reader is not a toy, and use of it should carry a name. If you don&rsquo;t
@@ -79,11 +83,7 @@
 <section aria-label="Field test">
   <h2 class="rule-heading">Field-tested December 2, 2026</h2>
   <p>On December 2, 2026, SURNIA ran on a real phone in the field for the
-  first time: a Samsung Galaxy A16, in daylight, against a voluntary two-plate
-  demo list — the builder&rsquo;s own vehicles. In one logged session the
-  phone recorded 85 reads; the two listed plates read exactly 22 and 15 times,
-  and the alert rule — two exact reads within five seconds — was satisfied
-  0.76 seconds and 0.28 seconds after each plate&rsquo;s first exact read.
+  first time: a Samsung Galaxy A16, in daylight, against a voluntary demo list — the builder&rsquo;s own car. In one logged session the phone recorded 85 reads; the listed plate read exactly 15 times, and the alert rule — two exact reads within five seconds — was satisfied 0.28 seconds after the plate&rsquo;s first exact read.
   There were no false exact matches. The patrol build, run the same afternoon,
   alerted almost immediately — and this web tester, tried by hand the same
   day, hit immediately too.</p>
@@ -102,7 +102,7 @@
   browser, on your device. Nothing you scan is uploaded anywhere — there is no
   server receiving it. When you close the tab, it&rsquo;s gone.</p>
   <p>
-    <a class="btn try-btn" href="https://surnia-field-kit.pages.dev/ocr-tester/">Open the SURNIA Tester</a>
+    <a class="btn try-btn" href="https://surnia-field-kit.pages.dev/portal/">Open the SURNIA Front Door</a>
     <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLScafIIx4byNz4j24pW5S-oKkHVBxldy2cJzNhrRZ6HqSyiFIA/viewform">Request Access</a>
     <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLSer4q-Q_HsB8h6-zTBeBKmFPIAZYK39gAKloFSl02wODgmi2Q/viewform">Send Feedback / Share a Test Read</a>
   </p>
@@ -165,21 +165,21 @@
   <h2 class="rule-heading">Get everything</h2>
   <p>SURNIA is published in the open — the code, all of it, no gate. The
   <em>running</em> builds are different: a working plate reader is not handed
-  out anonymously, so the web builds below ask for a sign-in, and sign-ins are
-  approved one person at a time.</p>
-  <p><strong>The web builds</strong> — they run in your browser, the same way
-  the tester above does, behind an approved sign-in:</p>
+  out anonymously, so everything runnable is reached from one page — the
+  Front Door — behind an approved sign-in, and sign-ins are approved one
+  person at a time.</p>
+  <p><strong>The Front Door</strong> — the tester, the web builds, and the
+  project record, behind the same sign-in:</p>
   <p>
-    <a class="btn alt" href="https://surnia-field-kit.pages.dev/mobile/">SURNIA Mobile (Web)</a>
-    <a class="btn alt" href="https://surnia-field-kit.pages.dev/kincade/">Kincade Demo (Web)</a>
-    <a class="btn alt" href="https://surnia-field-kit.pages.dev/ocr-tester/">OCR Tester (Web)</a>
+    <a class="btn" href="https://surnia-field-kit.pages.dev/portal/">Open the SURNIA Front Door</a>
     <a class="btn alt" href="https://docs.google.com/forms/d/e/1FAIpQLScafIIx4byNz4j24pW5S-oKkHVBxldy2cJzNhrRZ6HqSyiFIA/viewform">Request Access</a>
   </p>
-  <p><strong>The Android apps</strong> are published as releases on the code
-  repository:</p>
-  <p>
-    <a class="btn alt" href="https://github.com/HiramMcknoxt/surnia/releases">Download the Android Builds</a>
-  </p>
+  <p><strong>The Android apps</strong> are offline by design, so they cannot
+  carry a sign-in inside them. The OCR Tester app downloads from the Front
+  Door, with the terms in plain sight next to the download — access is
+  personal, and misuse is the holder&rsquo;s responsibility. The other
+  Android builds are hand-delivered to approved testers, and every hand-out
+  is recorded.</p>
   <p><strong>The full repository</strong> — every line of it: the apps, the
   console, the specs, the test records:</p>
   <p>

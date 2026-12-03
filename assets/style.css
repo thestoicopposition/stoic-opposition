@@ -102,6 +102,7 @@ a:hover { color: var(--ink); }
 }
 .wordmark a { color: var(--ink); text-decoration: none; }
 .wordmark a:hover { color: var(--red); }
+.masthead-seal { width: 3.4rem; height: 3.4rem; flex: none; align-self: center; }
 
 .tagline {
   margin: 0;

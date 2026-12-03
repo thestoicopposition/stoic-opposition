@@ -388,6 +388,58 @@
   <a href="surnia-fixed-vs-mobile.html">Fixed vs. Mobile</a>.</p>
 </section>
 
+<section aria-label="Build status December 3 2026">
+  <h2 class="rule-heading">Build status &mdash; December 3, 2026</h2>
+  <p><strong>The hit now travels.</strong> The newest scanner build
+  (the hit-link build, December 3, 2026) closes the loop the field test
+  opened. When the phone confirms a hit under the alert rule &mdash; two
+  exact reads of a hot-list plate within five seconds, look-alikes never
+  alert &mdash; it sounds and vibrates in the car, then pushes the hit
+  over a local Bluetooth link to the Janus console: the plate, the time,
+  the unit&rsquo;s id, the captured still <em>and</em> the zoomed plate
+  crop, and the vehicle description on file. The link is local on
+  purpose: the scanner carries no internet permission, and none was
+  added to make this work.</p>
+  <p>A hit counts as sent only when the console&rsquo;s receipt comes
+  back. Until then it sits on the phone in an
+  <strong>AWAITING LINK</strong> state with the reason shown &mdash;
+  nothing is silently dropped. On the console, the alert sounds, the
+  red <strong>1 HIT</strong> state raises, and the verification window
+  opens by itself &mdash; still, crop, plate, and description, ready
+  for a human to confirm or dismiss, with the decision written into the
+  audit chain. The two demonstration vehicles (the builder&rsquo;s and
+  his wife&rsquo;s, volunteered) ship loaded in the test build, the
+  list survives a restart, and the app states its loaded count at
+  startup: <em>List loaded: 2 entries.</em> The console build is Janus
+  v1.5.0-link; the tablet-and-scanner build is v1.4.0. Bench-verified
+  on this side; the on-device pairing run is the builder&rsquo;s next
+  test, and this page will say so when it has happened.</p>
+  <p><strong>Storage, settled:</strong> the system <em>can</em> store
+  non-hit reads where a deployment requires it &mdash; capability yes.
+  The shipped default and the standing recommendation are hot-list-only
+  &mdash; recommended no. Both halves are the position; neither half
+  gets quoted without the other.</p>
+  <p><strong>Access is gated, by name.</strong> Every working scanner
+  build &mdash; web and app, including the demo &mdash; sits behind a
+  Google sign-in, and access is granted one person at a time through a
+  request form the steward approves. A signed-in device keeps a
+  short-lived cached pass, so the gate never depends on live signal in
+  the field; offline opens are logged on the device and synced later,
+  and no new grant is ever made offline. Requests and grants are
+  managed at <a href="https://surnia-access.autviam.net">surnia-access.autviam.net</a>.</p>
+  <p><strong>ARGUS, the watchman, is live in the lab.</strong> ARGUS is
+  the read-only AI advisor that audits the audit chain &mdash; local
+  open-weights model on the project&rsquo;s own hardware, no Janus
+  credential, no hands. It runs today on a 2016 graphics card, because
+  if it runs there it runs anywhere. Its access is gated the same way
+  (<a href="https://argus-access.autviam.net">argus-access.autviam.net</a>),
+  and the public demonstration is a simulation-only lab copy &mdash;
+  synthetic data, nothing real. ARGUS v1 install help is a
+  human-authored walkthrough; it does not patch anything, and the
+  multi-model council that specifies it has not finished converging
+  &mdash; no hard launch before it does.</p>
+</section>
+
 <section aria-label="Stewardship">
   <h2 class="rule-heading">Stewardship: held for the purpose of the thing</h2>
   <p>SURNIA is held, for now, by one person: Corey Spangler, the Cabot city

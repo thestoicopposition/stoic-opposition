@@ -79,7 +79,6 @@ a:hover { color: var(--ink); }
 .footer-seal { text-align: center; margin: 0 0 1.2rem; }
 .footer-seal img {
   width: 7rem; height: 7rem;
-  filter: drop-shadow(6px 6px 0 rgba(22, 21, 15, 0.15));
 }
 
 .masthead {

@@ -4,7 +4,7 @@
      aria-label="SURNIA owl">) -- the same art as
      ts-spaces/noctua-operator-console/assets/noctua-owl.svg. Vector
      source: resolution is not a constraint. Fix Round 6 icon origin. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="SURNIA owl">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="SURNIA owl">
   <path d="M10 6l7 4h14l7-4-2.5 9.5C37.6 19 38 21.6 38 25a14 12.5 0 1 1-28 0c0-3.4.4-6 2.5-9.5L10 6z" fill="#16242f" stroke="#e8b33d" stroke-width="1.6"/>
   <circle cx="17.5" cy="23" r="6.4" fill="#0d151c" stroke="#e8b33d" stroke-width="1.4"/>
   <circle cx="30.5" cy="23" r="6.4" fill="#0d151c" stroke="#e8b33d" stroke-width="1.4"/>
